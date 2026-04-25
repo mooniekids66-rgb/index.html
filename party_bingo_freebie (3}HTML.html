@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 FREE Party Bingo — Your Welcome Gift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════════
+   GLOBAL RESET & VARIABLES
+══════════════════════════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --rose:    #e8397d;
+  --rose-dk: #c0255f;
+  --plum:    #7c3aed;
+  --plum-dk: #5b21b6;
+  --gold:    #f59e0b;
+  --gold-lt: #fef3c7;
+  --mint:    #10b981;
+  --sky:     #0ea5e9;
+  --ink:     #0f0f1a;
+  --muted:   #64748b;
+  --soft:    #f8f4ff;
+  --card-bg: #ffffff;
+  --border:  #e8d5f5;
+  --shadow:  0 20px 60px rgba(124,58,237,0.15), 0 4px 16px rgba(0,0,0,0.06);
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--soft);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════════════════════════════════
+   NAVIGATION TABS
+══════════════════════════════════════════════════════════ */
+.nav-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 900;
+  background: linear-gradient(135deg, var(--rose), var(--plum));
+background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.nav-tabs { display: flex; gap: 4px; }
+.nav-tab {
+  padding: 7px 14px; border-radius: 8px; border: none;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+  background: transparent; color: var(--muted);
+}
+.nav-tab.active {
+  background: linear-gradient(135deg, var(--rose), var(--plum));
+  color: white;
+  box-shadow: 0 4px 12px rgba(232,57,125,0.3);
+}
+.nav-tab:hover:not(.active) { background: var(--soft); color: var(--ink); }
+
+.print-nav-btn {
+  padding: 8px 16px; border-radius: 8px; border: 2px solid var(--plum);
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700;
+  cursor: pointer; background: transparent; color: var(--plum);
+  transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+}
+.print-nav-btn:hover { background: var(--plum); color: white; }
+
+/* ══════════════════════════════════════════════════════════
+   SECTIONS
+══════════════════════════════════════════════════════════ */
+.section { display: none; padding-top: 60px; min-height: 100vh; }
+.section.active { display: block; }
+
+/* ══════════════════════════════════════════════════════════
+   PAGE 1: LANDING / OPT-IN
+══════════════════════════════════════════════════════════ */
+.landing-wrap {
+  min-height: calc(100vh - 60px);
+  background: linear-gradient(155deg, #fff0f7 0%, #fdf4ff 45%, #f0f4ff 100%);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 48px 24px 100px;
+  text-align: center; position: relative; overflow: hidden;
+}
+
+/* Decorative blobs */
+.blob { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; opacity: 0.4; }
+.b1 { width:300px; height:300px; background:#f9a8d4; top:-80px; left:-80px; }
+.b2 { width:250px; height:250px; background:#c4b5fd; top:100px; right:-60px; }
+.b3 { width:200px; height:200px; background:#fde68a; bottom:100px; left:-40px; }
+.b4 { width:280px; height:280px; background:#a5f3fc; bottom:-60px; right:-60px; }
+
+.badge-free {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: white; border: 2px solid var(--rose);
+  color: var(--rose); font-size: 12px; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 6px 20px; border-radius: 40px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(232,57,125,0.2);
+}
+
+.land-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 72px);
+  font-weight: 900; line-height: 1.0;
+  margin-bottom: 16px; position: relative;
+}
+.land-title em { font-style: normal; color: var(--rose); }
+
+.land-sub {
+  font-size: 17px; font-weight: 500; color: var(--muted);
+  max-width: 500px; line-height: 1.7; margin-bottom: 36px;
+}
+
+/* Bingo preview card */
+.preview-card {
+  background: white; border-radius: 24px;
+  box-shadow: var(--shadow); padding: 8px;
+  width: 280px; margin: 0 auto 40px;
+  transform: rotate(-1.5deg);
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: rotate(-1.5deg) translateY(0); }
+  50%       { transform: rotate(-1.5deg) translateY(-8px); }
+}
+.pc-header {
+  background: linear-gradient(135deg, var(--rose), var(--plum));
+  border-radius: 18px 18px 0 0; padding: 14px 10px 10px;
+}
+.pc-letters {
+  display: grid; grid-template-columns: repeat(5,1fr);
+  gap: 2px;
+}
+.pc-ltr { font-size: 22px; font-weight: 900; color: white; text-align: center; text-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+.pc-sub { font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.75); letter-spacing: 2px; text-transform: uppercase; text-align: center; margin-top: 4px; }
+.pc-grid {
+  display: grid; grid-template-columns: repeat(5,1fr);
+  gap: 2px; padding: 2px;
+  background: linear-gradient(135deg, var(--rose), var(--plum));
+}
+.pc-cell {
+  aspect-ratio: 1; border-radius: 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px; padding: 3px;
+}
+.pc-cell-e { font-size: 15px; line-height: 1; }
+.pc-cell-w { font-size: 5.5px; font-weight: 800; text-transform: uppercase; text-align: center; line-height: 1.1; }
+.pc-cell.free-cell { background: var(--gold) !important; }
+.pc-cell.free-cell .pc-cell-w { font-size: 7px; font-weight: 900; color: #78350f; }
+.pc-footer {
+  background: linear-gradient(135deg, var(--plum), var(--rose));
+  border-radius: 0 0 18px 18px; padding: 8px;
+  text-align: center; font-size: 8.5px; font-weight: 700; color: rgba(255,255,255,0.8);
+}
+
+/* Value pills */
+.value-row { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; width: 100%; max-width: 420px; }
+.val-pill {
+  background: white; border-radius: 14px; padding: 13px 18px;
+  display: flex; align-items: center; gap: 14px; text-align: left;
+  box-shadow: 0 2px 12px rgba(124,58,237,0.1);
+  border: 1.5px solid rgba(232,57,125,0.15);
+  animation: slideUp 0.5s ease both;
+}
+.val-pill:nth-child(1) { animation-delay: 0.1s; }
+.val-pill:nth-child(2) { animation-delay: 0.2s; }
+.val-pill:nth-child(3) { animation-delay: 0.3s; }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.val-icon { font-size: 24px; flex-shrink: 0; }
+.val-text { font-size: 13px; font-weight: 600; color: #374151; line-height: 1.5; }
+.val-text strong { color: var(--rose); }
+
+/* Email CTA */
+.cta-box {
+  background: linear-gradient(135deg, var(--rose), var(--plum));
+  border-radius: 24px; padding: 28px 32px;
+  width: 100%; max-width: 440px;
+  box-shadow: 0 16px 48px rgba(232,57,125,0.35);
+}
+.cta-heading { font-size: 18px; font-weight: 800; color: white; margin-bottom: 4px; }
+.cta-sub-text { font-size: 12px; color: rgba(255,255,255,0.75); font-weight: 600; margin-bottom: 18px; }
+
+.email-form { display: flex; flex-direction: column; gap: 10px; }
+.email-input-wrap { position: relative; }
+.email-input {
+  width: 100%; padding: 14px 18px;
+  background: rgba(255,255,255,0.15);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 12px; font-family: 'DM Sans', sans-serif;
+  font-size: 14px; font-weight: 600; color: white;
+  outline: none; transition: all 0.2s;
+}
+.email-input::placeholder { color: rgba(255,255,255,0.5); }
+.email-input:focus { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.2); }
+
+.cta-submit {
+  width: 100%; padding: 15px 24px;
+  background: var(--gold);
+  border: none; border-radius: 12px;
+  font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 900;
+  color: #1a1a2e; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: all 0.2s;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+.cta-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.25); background: #fbbf24; }
+.cta-submit:active { transform: translateY(0); }
+
+.success-msg {
+  display: none;
+  background: rgba(16,185,129,0.15);
+  border: 2px solid rgba(16,185,129,0.4);
+  border-radius: 12px; padding: 14px 18px;
+  color: white; font-size: 14px; font-weight: 700; text-align: center;
+}
+
+.land-footer { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 18px; max-width: 380px; line-height: 1.6; }
+.land-footer a { color: var(--rose); text-decoration: none; font-weight: 700; }
+
+/* ══════════════════════════════════════════════════════════
+   PAGE 2: THE GAME (DIGITAL MODE)
+══════════════════════════════════════════════════════════ */
+.game-wrap {
+  max-width: 960px; margin: 0 auto;
+  padding: 32px 20px 120px;
+}
+
+.game-header { text-align: center; margin-bottom: 32px; }
+.game-header .chip {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--rose), var(--plum));
+  color: white; font-size: 11px; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 5px 18px; border-radius: 30px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 16px rgba(232,57,125,0.3);
+}
+.game-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 5vw, 52px); font-weight: 900;
+  line-height: 1.05; margin-bottom: 8px;
+}
+.game-title em { font-style: normal; color: var(--rose); }
+.game-desc { font-size: 14px; color: var(--muted); font-weight: 500; }
+
+/* Cards Layout */
+.cards-area {
+  display: flex; gap: 20px; justify-content: center;
+  flex-wrap: wrap; margin-bottom: 28px;
+}
+
+.bingo-card {
+  background: white; border-radius: 20px;
+  box-shadow: var(--shadow); overflow: hidden;
+  width: 220px; flex-shrink: 0;
+}
+.bc-header { padding: 14px 8px 10px; text-align: center; }
+.bc-letters { display: grid; grid-template-columns: repeat(5,1fr); gap: 2px; padding: 0 2px; }
+.bc-ltr { font-size: 24px; font-weight: 900; color: white; text-align: center; text-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+.bc-subtitle { font-size: 8px; font-weight: 700; color: rgba(255,255,255,0.8); letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+.bc-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 2px; padding: 2px; }
+.bc-cell {
+  aspect-ratio: 1; border-radius: 7px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; padding: 3px; cursor: pointer;
+  transition: all 0.2s; position: relative;
+}
+.bc-cell:hover:not(.free-space) { transform: scale(0.93); opacity: 0.8; }
+.bc-cell.marked::after {
+  content: ''; position: absolute; inset: 4px;
+  background: rgba(232,57,125,0.25);
+  border: 3px solid var(--rose);
+  border-radius: 5px;
+}
+.bc-cell-e { font-size: 18px; line-height: 1; }
+.bc-cell-w { font-size: 6px; font-weight: 800; text-transform: uppercase; text-align: center; line-height: 1.2; }
+.bc-cell.free-space { background: var(--gold) !important; cursor: default; }
+.bc-cell.free-space .bc-cell-w { font-size: 8px; font-weight: 900; color: #78350f; }
+.bc-footer { padding: 10px 8px; text-align: center; font-size: 9px; font-weight: 700; }
+
+/* Caller section */
+.caller-panel {
+  background: white; border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  border: 2px solid var(--border);
+  padding: 20px; margin-bottom: 20px;
+}
+.panel-title {
+  font-size: 14px; font-weight: 800; color: var(--plum);
+  margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+}
+.caller-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 8px; margin-bottom: 16px; }
+.ci {
+  background: var(--soft); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 7px 4px;
+  text-align: center; cursor: pointer; transition: all 0.2s;
+  user-select: none;
+}
+.ci:hover { background: #f0e8ff; border-color: var(--plum); }
+.ci.called { opacity: 0.2; transform: scale(0.9); }
+.ci-e { font-size: 18px; display: block; margin-bottom: 2px; }
+.ci-w { font-size: 7px; font-weight: 800; text-transform: uppercase; color: var(--plum); }
+
+/* Caller controls */
+.caller-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.ctrl-btn {
+  padding: 10px 22px; border-radius: 10px; border: none;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 800;
+  cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+}
+.ctrl-primary { background: linear-gradient(135deg, var(--rose), var(--plum)); color: white; box-shadow: 0 4px 16px rgba(232,57,125,0.3); }
+.ctrl-secondary { background: #f3f4f6; color: #374151; }
+.ctrl-btn:hover { transform: translateY(-2px); }
+
+/* Called display */
+.called-display {
+  background: linear-gradient(135deg, #fdf4ff, #f0f4ff);
+  border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 12px 16px;
+  margin-top: 12px; min-height: 54px;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.current-call {
+  font-size: 28px; font-weight: 900; color: var(--rose);
+  animation: pop 0.3s cubic-bezier(0.68,-0.55,0.27,1.55);
+  flex-shrink: 0;
+}
+@keyframes pop { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.call-word { font-size: 15px; font-weight: 800; color: var(--plum); }
+.call-hint { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: auto; }
+
+/* Progress */
+.prog-bar-wrap { background: #ede9fe; border-radius: 8px; height: 8px; overflow: hidden; margin-top: 14px; }
+.prog-bar-fill { height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--rose), var(--plum)); transition: width 0.4s; width: 0%; }
+.prog-label { font-size: 11px; font-weight: 700; color: var(--plum); text-align: right; margin-top: 4px; }
+
+/* How to play */
+.how-panel {
+  background: linear-gradient(135deg, var(--rose), var(--plum));
+  border-radius: 20px; padding: 22px 24px;
+}
+.how-panel-title { font-size: 13px; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px; }
+.how-steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hs { display: flex; gap: 10px; align-items: flex-start; }
+.hs-num {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 900; color: white; flex-shrink: 0;
+}
+.hs-text { font-size: 11px; color: rgba(255,255,255,0.88); font-weight: 600; line-height: 1.5; }
+
+/* Bingo win overlay */
+.win-overlay {
+  display: none; position: fixed; inset: 0; z-index: 2000;
+  background: rgba(15,15,26,0.85);
+  align-items: center; justify-content: center; flex-direction: column;
+  backdrop-filter: blur(4px);
+}
+.win-overlay.show { display: flex; }
+.win-card {
+  background: white; border-radius: 28px;
+  padding: 40px 48px; text-align: center;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+  animation: popIn 0.4s cubic-bezier(0.68,-0.55,0.27,1.55);
+  max-width: 380px; width: 90%;
+}
+@keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.win-emoji { font-size: 72px; margin-bottom: 12px; }
+.win-title { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 900; color: var(--rose); margin-bottom: 8px; }
+.win-sub { font-size: 15px; font-weight: 600; color: var(--muted); margin-bottom: 24px; }
+.win-btn { background: linear-gradient(135deg, var(--rose), var(--plum)); color: white; border: none; border-radius: 14px; padding: 14px 32px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 800; cursor: pointer; width: 100%; }
+
+/* ══════════════════════════════════════════════════════════
+   PAGE 3: UPSELL / PRODUCTS
+══════════════════════════════════════════════════════════ */
+.upsell-wrap {
+  max-width: 700px; margin: 0 auto;
+  padding: 36px 20px 120px;
+}
+.upsell-hero {
+  text-align: center; margin-bottom: 36px;
+}
+.upsell-chip {
+  display: inline-block;
+  background: var(--gold-lt); border: 2px solid var(--gold);
+  color: #92400e; font-size: 11px; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 5px 18px; border-radius: 30px; margin-bottom: 16px;
+}
+.upsell-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 44px); font-weight: 900;
+  line-height: 1.1; margin-bottom: 10px;
+}
+.upsell-title em { font-style: normal; color: #d97706; }
+.upsell-body { font-size: 14px; color: var(--muted); font-weight: 500; max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+/* Products grid */
+.products-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px; margin-bottom: 28px;
+}
+.prod-card {
+  background: white; border-radius: 16px;
+  border: 2px solid #e5e7eb; padding: 16px;
+  display: flex; flex-direction: column;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  transition: all 0.25s; text-decoration: none;
+  color: inherit;
+}
+.prod-card:hover {
+  border-color: var(--rose);
+  box-shadow: 0 8px 28px rgba(232,57,125,0.15);
+  transform: translateY(-3px);
+}
+.prod-icon { font-size: 32px; margin-bottom: 10px; }
+.prod-name { font-size: 14px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+.prod-desc { font-size: 11px; color: var(--muted); line-height: 1.5; flex: 1; margin-bottom: 10px; }
+.prod-footer { display: flex; align-items: center; justify-content: space-between; }
+.prod-price { font-size: 16px; font-weight: 900; color: var(--rose); }
+.prod-cta {
+  font-size: 11px; font-weight: 800;
+  background: var(--soft); color: var(--plum);
+  padding: 5px 12px; border-radius: 8px;
+  border: 1.5px solid var(--border); transition: all 0.2s;
+}
+.prod-card:hover .prod-cta { background: var(--plum); color: white; border-color: var(--plum); }
+
+/* Bundle box */
+.bundle-box {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  border-radius: 24px; padding: 28px 32px;
+  text-align: center; margin-bottom: 24px;
+  box-shadow: 0 16px 48px rgba(217,119,6,0.35);
+  position: relative; overflow: hidden;
+}
+.bundle-box::before {
+  content: ''; position: absolute;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  top: -60px; right: -40px;
+}
+.bundle-chip {
+  display: inline-block;
+  background: rgba(255,255,255,0.2); color: white;
+  font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 4px 16px;
+  border-radius: 30px; margin-bottom: 10px;
+}
+.bundle-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 900; color: white; margin-bottom: 6px;
+}
+.bundle-sub { font-size: 13px; color: rgba(255,255,255,0.8); font-weight: 600; margin-bottom: 18px; }
+.bundle-price-row { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 16px; }
+.was-price { font-size: 20px; font-weight: 900; color: rgba(255,255,255,0.45); text-decoration: line-through; }
+.now-price { font-size: 48px; font-weight: 900; color: var(--gold); line-height: 1; }
+.bundle-btn {
+  display: inline-block;
+  background: var(--gold); color: #1a1a2e;
+  border-radius: 14px; padding: 14px 36px;
+  font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 900;
+  cursor: pointer; text-decoration: none;
+  transition: all 0.2s;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+.bundle-btn:hover { background: #fbbf24; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+.upsell-note { font-size: 12px; color: var(--muted); text-align: center; font-weight: 500; line-height: 1.7; }
+
+/* ══════════════════════════════════════════════════════════
+   PRINTABLE STYLES
+══════════════════════════════════════════════════════════ */
+.print-wrap {
+  max-width: 780px; margin: 0 auto;
+  padding: 20px 20px 120px;
+}
+.print-controls {
+  background: white; border-radius: 16px;
+  border: 2px solid var(--border); padding: 16px 20px;
+  margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.print-controls-title { font-size: 14px; font-weight: 800; color: var(--ink); }
+.print-controls-sub { font-size: 12px; color: var(--muted); font-weight: 500; }
+.print-btns { display: flex; gap: 8px; }
+.print-btn {
+  padding: 10px 20px; border-radius: 10px; border: none;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 800;
+  cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s;
+}
+.print-btn-primary { background: linear-gradient(135deg, var(--rose), var(--plum)); color: white; box-shadow: 0 4px 16px rgba(232,57,125,0.3); }
+.print-btn-secondary { background: #f3f4f6; color: #374151; border: 1.5px solid #e5e7eb; }
+.print-btn:hover { transform: translateY(-2px); }
+
+/* Print pages */
+.print-page {
+  width: 100%; background: white;
+  border-radius: 16px; margin-bottom: 16px;
+  padding: 40px 32px; overflow: hidden;
+  position: relative;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+.print-page-label {
+  font-size: 10px; font-weight: 800; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+}
+.print-page-label::after { content: ''; flex: 1; height: 1px; background: #e5e7eb; }
+
+/* Print card header */
+.print-hdr { text-align: center; margin-bottom: 28px; }
+.print-store { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.print-title { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 900; color: var(--ink); margin-bottom: 6px; }
+.print-title span { color: var(--rose); }
+.print-sub { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+/* Print cards row */
+.print-cards-row {
+  display: flex; gap: 16px; justify-content: center;
+  flex-wrap: wrap; margin-bottom: 24px;
+}
+.print-card {
+  border-radius: 16px; overflow: hidden;
+  width: 200px; flex-shrink: 0;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+.prc-hdr { padding: 12px 8px 8px; text-align: center; }
+.prc-letters { display: grid; grid-template-columns: repeat(5,1fr); gap: 1px; }
+.prc-ltr { font-size: 20px; font-weight: 900; color: white; text-align: center; text-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+.prc-subtitle { font-size: 7.5px; font-weight: 700; color: rgba(255,255,255,0.75); letter-spacing: 2px; text-transform: uppercase; margin-top: 3px; }
+.prc-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 1px; padding: 1px; }
+.prc-cell {
+  aspect-ratio: 1; border-radius: 5px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px; padding: 2px;
+}
+.prc-cell-e { font-size: 16px; line-height: 1; }
+.prc-cell-w { font-size: 5.5px; font-weight: 800; text-transform: uppercase; text-align: center; line-height: 1.1; }
+.prc-cell.pfree { background: var(--gold) !important; }
+.prc-cell.pfree .prc-cell-w { font-size: 7px; font-weight: 900; color: #78350f; }
+.prc-ftr { padding: 8px; text-align: center; font-size: 8px; font-weight: 700; }
+
+/* Print caller grid */
+.print-caller {
+  background: #f9f4ff; border-radius: 14px;
+  border: 2px solid var(--border); padding: 16px; margin-bottom: 20px;
+}
+.print-caller-title { font-size: 13px; font-weight: 800; color: var(--plum); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.print-caller-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.print-ci {
+  background: white; border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 8px 4px; text-align: center;
+}
+.print-ci-e { font-size: 18px; display: block; margin-bottom: 2px; }
+.print-ci-w { font-size: 7px; font-weight: 800; text-transform: uppercase; color: var(--plum); }
+.print-checkbox {
+  width: 12px; height: 12px; border: 1.5px solid var(--border);
+  border-radius: 2px; margin: 3px auto 0; display: block;
+}
+
+/* Print how-to */
+.print-howto {
+  background: linear-gradient(135deg, var(--rose), var(--plum));
+  border-radius: 14px; padding: 16px 20px;
+}
+.print-howto-title { font-size: 12px; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.print-howto-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.phs { display: flex; gap: 8px; align-items: flex-start; }
+.phs-num { width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; color: white; flex-shrink: 0; }
+.phs-text { font-size: 10px; color: rgba(255,255,255,0.88); font-weight: 600; line-height: 1.5; }
+
+/* Print upsell footer */
+.print-upsell {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  border-radius: 16px; padding: 20px 24px;
+  text-align: center;
+}
+.pu-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 900; color: white; margin-bottom: 6px; }
+.pu-sub { font-size: 12px; color: rgba(255,255,255,0.8); font-weight: 600; margin-bottom: 14px; }
+.pu-url { display: inline-block; background: var(--gold); color: #1a1a2e; border-radius: 10px; padding: 10px 28px; font-size: 13px; font-weight: 900; text-decoration: none; }
+
+/* ══════════════════════════════════════════════════════════
+   PRINT MEDIA QUERY
+══════════════════════════════════════════════════════════ */
+@media print {
+  body { background: white !important; }
+  .nav-bar, .print-controls, .win-overlay { display: none !important; }
+  .section { display: block !important; padding-top: 0 !important; }
+  .section:not(.print-section) { display: none !important; }
+  .print-section { display: block !important; }
+  .print-wrap { max-width: 100%; padding: 0; }
+  .print-page { border-radius: 0; box-shadow: none; border: none; margin: 0; padding: 20mm 15mm; page-break-after: always; min-height: 297mm; display: flex; flex-direction: column; }
+  .print-page-label { display: none; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  @page { margin: 0; size: A4; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════════ */
+@media (max-width: 600px) {
+  .products-grid { grid-template-columns: 1fr; }
+  .how-steps-grid { grid-template-columns: 1fr; }
+  .caller-grid { grid-template-columns: repeat(4,1fr); }
+  .print-howto-steps { grid-template-columns: 1fr; }
+  .print-caller-grid { grid-template-columns: repeat(4,1fr); }
+  .nav-tabs .nav-tab span { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAVIGATION BAR ══ -->
+<nav class="nav-bar">
+  <div class="nav-logo">Party Bingo 🎉</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('landing')">🎁 <span>Get It Free</span></button>
+    <button class="nav-tab" onclick="showSection('game')">🎮 <span>Play Digital</span></button>
+    <button class="nav-tab" onclick="showSection('print')">🖨️ <span>Print Cards</span></button>
+    <button class="nav-tab" onclick="showSection('upsell')">🛒 <span>Full Bundle</span></button>
+  </div>
+  <button class="print-nav-btn" onclick="triggerPrint()">🖨️ Print</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 1: LANDING / OPT-IN
+══════════════════════════════════════════════ -->
+<section class="section active" id="sec-landing">
+  <div class="landing-wrap">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+
+    <div class="badge-free">✨ 100% FREE — No Credit Card ✨</div>
+
+    <h1 class="land-title">Your <em>Free</em><br>Party Bingo!</h1>
+    <p class="land-sub">A stunning printable & digital bingo game — yours instantly. Perfect for kids' parties, classrooms & family game nights.</p>
+
+    <!-- Floating preview card -->
+    <div class="preview-card">
+      <div class="pc-header" style="background: linear-gradient(135deg, var(--rose), var(--plum));">
+        <div class="pc-letters">
+          <div class="pc-ltr">B</div><div class="pc-ltr">I</div><div class="pc-ltr">N</div><div class="pc-ltr">G</div><div class="pc-ltr">O</div>
+        </div>
+        <div class="pc-sub">✨ Mini Party Bingo ✨</div>
+      </div>
+      <div class="pc-grid" id="previewGrid" style="background: linear-gradient(135deg, var(--rose), var(--plum));"></div>
+      <div class="pc-footer">Caller's card + instructions included!</div>
+    </div>
+
+    <div class="value-row">
+      <div class="val-pill">
+        <div class="val-icon">🖨️</div>
+        <div class="val-text"><strong>Print-ready in 60 seconds</strong> — A4 paper, works in colour or black & white</div>
+      </div>
+      <div class="val-pill">
+        <div class="val-icon">👨‍👩‍👧</div>
+        <div class="val-text"><strong>All ages play together</strong> — Pictures + words so toddlers and grandparents both love it</div>
+      </div>
+      <div class="val-pill">
+        <div class="val-icon">🎲</div>
+        <div class="val-text"><strong>Interactive digital caller</strong> — Built right in, randomly calls items with one click</div>
+      </div>
+    </div>
+
+    <!-- REAL EMAIL FORM -->
+    <div class="cta-box">
+      <div class="cta-heading">📧 Where should we send it?</div>
+      <div class="cta-sub-text">Enter your email — your free bingo unlocks instantly right here!</div>
+      <div class="email-form" id="emailForm">
+        <div class="email-input-wrap">
+          <input
+            type="email"
+            class="email-input"
+            id="emailInput"
+            placeholder="your@email.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+        <button class="cta-submit" onclick="handleEmailSubmit()">
+          🎉 Unlock My Free Bingo!
+        </button>
+      </div>
+      <div class="success-msg" id="successMsg">
+        ✅ You're in! Scroll up to play, or head to the <strong>Play Digital</strong> or <strong>Print Cards</strong> tab!
+      </div>
+    </div>
+
+    <p class="land-footer">No spam, ever. Unsubscribe any time. By signing up you agree to receive occasional emails with free printables and exclusive offers from <a href="#">flopertcreatives</a>.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 2: DIGITAL GAME
+══════════════════════════════════════════════ -->
+<section class="section" id="sec-game">
+  <div class="game-wrap">
+    <div class="game-header">
+      <div class="chip">🎁 FREE Welcome Gift</div>
+      <h2 class="game-title">Mini <em>Party</em> Bingo</h2>
+      <p class="game-desc">2 unique cards + interactive caller · All ages · Print & play anytime!</p>
+    </div>
+
+    <div class="cards-area" id="cardsArea"></div>
+
+    <div class="caller-panel">
+      <div class="panel-title">📣 Caller's Card</div>
+      <div class="caller-grid" id="callerGrid"></div>
+
+      <div class="called-display" id="calledDisplay">
+        <span class="call-hint">Press 🎲 to randomly call an item →</span>
+      </div>
+
+      <div class="caller-controls" style="margin-top:14px;">
+        <button class="ctrl-btn ctrl-primary" onclick="callRandom()">🎲 Call Random Item</button>
+        <button class="ctrl-btn ctrl-secondary" onclick="resetGame()">↺ Reset Game</button>
+      </div>
+
+      <div class="prog-bar-wrap">
+        <div class="prog-bar-fill" id="progFill"></div>
+      </div>
+      <div class="prog-label" id="progLabel">0 / 24 called</div>
+    </div>
+
+    <div class="how-panel">
+      <div class="how-panel-title">⚡ How to Play in 30 seconds</div>
+      <div class="how-steps-grid">
+        <div class="hs"><div class="hs-num">1</div><div class="hs-text">Print cards or use the digital screen. Give each player one card. Grab coins or sweets as markers.</div></div>
+        <div class="hs"><div class="hs-num">2</div><div class="hs-text">Caller hits 🎲 to reveal random items. Players find & mark that item on their card.</div></div>
+        <div class="hs"><div class="hs-num">3</div><div class="hs-text">First to cover 5 in a row shouts BINGO! ⭐ The FREE space is already marked for you!</div></div>
+        <div class="hs"><div class="hs-num">4</div><div class="hs-text">Play on for a full house — or hit ↺ Reset to start a fresh round with a new shuffle!</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 3: PRINTABLE
+══════════════════════════════════════════════ -->
+<section class="section print-section" id="sec-print">
+  <div class="print-wrap">
+
+    <div class="print-controls">
+      <div>
+        <div class="print-controls-title">🖨️ Printable Bingo Pack</div>
+        <div class="print-controls-sub">A4 ready · Works in colour or black & white · All cards uniquely shuffled</div>
+      </div>
+      <div class="print-btns">
+        <button class="print-btn print-btn-secondary" onclick="regeneratePrintCards()">🔀 Shuffle New Cards</button>
+        <button class="print-btn print-btn-primary" onclick="triggerPrint()">🖨️ Print Now</button>
+      </div>
+    </div>
+
+    <!-- PRINT PAGE 1: Cards + Caller -->
+    <div class="print-page" id="printPage1">
+      <div class="print-page-label">Page 1 · Bingo Cards</div>
+
+      <div class="print-hdr">
+        <div class="print-store">[flopertcreatives] · Free Printable Gift</div>
+        <div class="print-title">Mini <span>Party</span> Bingo</div>
+        <div class="print-sub">🎉 Your free welcome gift — 2 unique cards + caller's card · All ages · Print & play!</div>
+      </div>
+
+      <div class="print-cards-row" id="printCardsRow"></div>
+
+      <div class="print-caller">
+        <div class="print-caller-title">📣 Caller's Reference Card — tick each item as it's called!</div>
+        <div class="print-caller-grid" id="printCallerGrid"></div>
+      </div>
+
+      <div class="print-howto" style="margin-top:16px;">
+        <div class="print-howto-title">⚡ How to Play in 30 seconds</div>
+        <div class="print-howto-steps">
+          <div class="phs"><div class="phs-num">1</div><div class="phs-text">Give each player one bingo card and some small markers (coins, sweets, buttons).</div></div>
+          <div class="phs"><div class="phs-num">2</div><div class="phs-text">Caller draws or randomly selects items from the Caller's Card. Tick each called item.</div></div>
+          <div class="phs"><div class="phs-num">3</div><div class="phs-text">Players mark matching items on their card. FREE space in the centre counts as marked!</div></div>
+          <div class="phs"><div class="phs-num">4</div><div class="phs-text">First to cover 5 in a row (horizontal, vertical or diagonal) shouts BINGO to win! 🏆</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRINT PAGE 2: Upsell / Thank You -->
+    <div class="print-page" id="printPage2">
+      <div class="print-page-label">Page 2 · Thank You</div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:28px;text-align:center;padding:20px 0;">
+
+        <div style="font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--rose);line-height:1;">
+          Thank You! 🎉
+        </div>
+        <div style="font-size:15px;color:var(--muted);font-weight:500;max-width:480px;line-height:1.8;">
+          You're now part of the <strong style="color:var(--ink);"> flopertcreatives </strong> family!
+          We hope this bingo game brings loads of laughter and fun.
+          Ready for more? Our full collection is waiting for you.
+        </div>
+
+        <!-- Mini product list for print -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:560px;">
+          <div style="background:#f9f4ff;border:2px solid var(--border);border-radius:14px;padding:14px;text-align:left;">
+            <div style="font-size:24px;margin-bottom:6px;">🎄</div>
+            <div style="font-size:13px;font-weight:800;color:var(--ink);">Holiday Bingo Set</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">Christmas, Halloween & Easter — 18 cards</div>
+            <div style="font-size:14px;font-weight:900;color:var(--rose);margin-top:6px;">$12</div>
+          </div>
+          <div style="background:#fff7ed;border:2px solid #fde68a;border-radius:14px;padding:14px;text-align:left;">
+            <div style="font-size:24px;margin-bottom:6px;">🔐</div>
+            <div style="font-size:13px;font-weight:800;color:var(--ink);">Escape Room Kit</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">Turn any room into an escape room in 10 min</div>
+            <div style="font-size:14px;font-weight:900;color:var(--rose);margin-top:6px;">$22</div>
+          </div>
+          <div style="background:#f0fdf4;border:2px solid #bbf7d0;border-radius:14px;padding:14px;text-align:left;">
+            <div style="font-size:24px;margin-bottom:6px;">🔢</div>
+            <div style="font-size:13px;font-weight:800;color:var(--ink);">Math Bingo</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">3 levels — Starter, Addition, Multiplication</div>
+            <div style="font-size:14px;font-weight:900;color:var(--rose);margin-top:6px;">$15</div>
+          </div>
+          <div style="background:#eff6ff;border:2px solid #bfdbfe;border-radius:14px;padding:14px;text-align:left;">
+            <div style="font-size:24px;margin-bottom:6px;">🔍</div>
+            <div style="font-size:13px;font-weight:800;color:var(--ink);">Scavenger Hunt Pack</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">Indoor, outdoor & nature — 20 items each</div>
+            <div style="font-size:14px;font-weight:900;color:var(--rose);margin-top:6px;">$8</div>
+          </div>
+        </div>
+
+        <div class="print-upsell" style="width:100%;max-width:560px;">
+          <div class="pu-title">🎁 Get Everything in One Bundle</div>
+          <div class="pu-sub">All 7 products · 365 days of games · Instant digital download</div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px;">
+            <span style="font-size:18px;font-weight:900;color:rgba(255,255,255,0.45);text-decoration:line-through;">$83</span>
+            <span style="font-size:40px;font-weight:900;color:var(--gold);">$49</span>
+          </div>
+          <div class="pu-url"><gumroad class="com">flopertcreatives</div>
+        </div>
+
+        <div style="font-size:11px;color:var(--muted);">Questions? Reply to your welcome email — we respond within 24 hours! 💌</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 4: UPSELL
+══════════════════════════════════════════════ -->
+<section class="section" id="sec-upsell">
+  <div class="upsell-wrap">
+
+    <div class="upsell-hero">
+      <div class="upsell-chip">🎉 You're in the family!</div>
+      <h2 class="upsell-title">Love this <em>freebie?</em><br>See what's next →</h2>
+      <p class="upsell-body">Our full collection has everything you need for parties, classrooms & family game nights — all instant download. No waiting, no shipping, just pure fun.</p>
+    </div>
+
+    <div class="products-grid">
+      <!-- Replace href values with your actual Gumroad product URLs -->
+      <a class="prod-card" href="https://flopertcreatives.gumroad.com/l/sijbu" target="_blank" rel="noopener">
+        <div class="prod-icon">🎄</div>
+        <div class="prod-name">Holiday Bingo Set</div>
+        <div class="prod-desc">Christmas, Halloween & Easter editions — 18 unique cards total, caller sets included</div>
+        <div class="prod-footer">
+          <span class="prod-price">$12</span>
+          <span class="prod-cta">Get it →</span>
+        </div>
+      </a>
+      <a class="prod-card" href="https://flopertcreatives.gumroad.com/l/fyjvm" target="_blank" rel="noopener">
+        <div class="prod-icon">🔐</div>
+        <div class="prod-name">Escape Room Kit</div>
+        <div class="prod-desc">Turn any space into an epic escape room in 10 minutes — puzzles, clues & answer keys</div>
+        <div class="prod-footer">
+          <span class="prod-price">$22</span>
+          <span class="prod-cta">Get it →</span>
+        </div>
+      </a>
+      <a class="prod-card" href="https://flopertcreatives.gumroad.com/l/cukgfd" target="_blank" rel="noopener">
+        <div class="prod-icon">🔢</div>
+        <div class="prod-name">Math Bingo</div>
+        <div class="prod-desc">3 difficulty levels — Starter, Addition & Multiplication. Perfect for classroom fun</div>
+        <div class="prod-footer">
+          <span class="prod-price">$15</span>
+          <span class="prod-cta">Get it →</span>
+        </div>
+      </a>
+      <a class="prod-card" href="https://flopertcreatives.gumroad.com/l/qngmhz" target="_blank" rel="noopener">
+        <div class="prod-icon">🔍</div>
+        <div class="prod-name">Scavenger Hunt Pack</div>
+        <div class="prod-desc">Indoor, outdoor & nature editions — 20 unique items in each, perfect for all ages</div>
+        <div class="prod-footer">
+          <span class="prod-price">$8</span>
+          <span class="prod-cta">Get it →</span>
+        </div>
+      </a>
+      <a class="prod-card" href="https://flopertcreatives.gumroad.com/l/kfeht" target="_blank" rel="noopener">
+        <div class="prod-icon">❓</div>
+        <div class="prod-name">Family Trivia Night</div>
+        <div class="prod-desc">48 question cards across 6 categories and 3 difficulty levels — hours of fun</div>
+        <div class="prod-footer">
+          <span class="prod-price">$9</span>
+          <span class="prod-cta">Get it →</span>
+        </div>
+      </a>
+      <a class="prod-card" href="https://flopertcreatives.gumroad.com/l/chdzb" target="_blank" rel="noopener">
+        <div class="prod-icon">🗺️</div>
+        <div class="prod-name">Knowledge Quest</div>
+        <div class="prod-desc">Full printable board game — game board, cards, tokens & dice all included</div>
+        <div class="prod-footer">
+          <span class="prod-price">$12</span>
+          <span class="prod-cta">Get it →</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- BUNDLE BOX — replace href with your real Gumroad bundle URL -->
+    <a class="bundle-box" href="https://flopertcreatives.gumroad.com/l/kmurks" target="_blank" rel="noopener" style="display:block;text-decoration:none;">
+      <div class="bundle-chip">⭐ BEST VALUE</div>
+      <div class="bundle-title">🎁 The Complete Bundle</div>
+      <div class="bundle-sub">All 7 products · 365 days of games · Instant digital download</div>
+      <div class="bundle-price-row">
+        <div class="was-price">$83</div>
+        <div class="now-price">$49</div>
+      </div>
+      <div class="bundle-btn">🚀 Get the Full Bundle — $49</div>
+    </a>
+
+    <p class="upsell-note">
+      Questions? Reply to your welcome email — we respond within 24 hours! 💌<br>
+      Thank you for joining the <strong><div flopertcreatives=""></div></strong>family.🎉
+    </p>
+
+  </div>
+</section>
+
+<!-- WIN OVERLAY -->
+<div class="win-overlay" id="winOverlay">
+  <div class="win-card">
+    <div class="win-emoji">🏆</div>
+    <div class="win-title">BINGO!</div>
+    <div class="win-sub" id="winSubText">Card 1 wins! Amazing!</div>
+    <button class="win-btn" onclick="document.getElementById('winOverlay').classList.remove('show');">🎉 Keep Playing!</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   BINGO ITEMS
+══════════════════════════════════════ */
+const ITEMS = [
+  {e:"🌞",w:"SUN",      bg:"#fff7ed",tc:"#7c2d12"},
+  {e:"🌈",w:"RAINBOW",  bg:"#f3f0ff",tc:"#4c1d95"},
+  {e:"🌙",w:"MOON",     bg:"#eff6ff",tc:"#1e3a8a"},
+  {e:"⭐",w:"STAR",     bg:"#fffbeb",tc:"#451a03"},
+  {e:"☁️",w:"CLOUD",    bg:"#f0f9ff",tc:"#082f49"},
+  {e:"🌸",w:"FLOWER",   bg:"#fdf2f8",tc:"#500724"},
+  {e:"🐶",w:"DOG",      bg:"#fff7ed",tc:"#7c2d12"},
+  {e:"🐱",w:"CAT",      bg:"#f5f3ff",tc:"#2e1065"},
+  {e:"🦁",w:"LION",     bg:"#fffbeb",tc:"#451a03"},
+  {e:"🦋",w:"BUTTERFLY",bg:"#fdf2f8",tc:"#500724"},
+  {e:"🐸",w:"FROG",     bg:"#ecfdf5",tc:"#064e3b"},
+  {e:"🐟",w:"FISH",     bg:"#eff6ff",tc:"#1e3a8a"},
+  {e:"🎈",w:"BALLOON",  bg:"#fef2f2",tc:"#7f1d1d"},
+  {e:"🎂",w:"CAKE",     bg:"#f3f0ff",tc:"#2e1065"},
+  {e:"🎁",w:"GIFT",     bg:"#ecfdf5",tc:"#052e16"},
+  {e:"🏆",w:"TROPHY",   bg:"#fffbeb",tc:"#451a03"},
+  {e:"🍦",w:"ICE CREAM",bg:"#fdf2f8",tc:"#500724"},
+  {e:"👑",w:"CROWN",    bg:"#fffbeb",tc:"#451a03"},
+  {e:"🚀",w:"ROCKET",   bg:"#eff6ff",tc:"#1e3a8a"},
+  {e:"🎵",w:"MUSIC",    bg:"#f3f0ff",tc:"#2e1065"},
+  {e:"📚",w:"BOOK",     bg:"#ecfdf5",tc:"#064e3b"},
+  {e:"🍎",w:"APPLE",    bg:"#fef2f2",tc:"#450a0a"},
+  {e:"❤️",w:"HEART",    bg:"#fef2f2",tc:"#7f1d1d"},
+  {e:"✏️",w:"PENCIL",   bg:"#fffbeb",tc:"#451a03"}
+];
+
+const THEMES = [
+  {hdr:"linear-gradient(135deg,#e8397d,#7c3aed)", ftr:"linear-gradient(135deg,#7c3aed,#e8397d)"},
+  {hdr:"linear-gradient(135deg,#0ea5e9,#7c3aed)", ftr:"linear-gradient(135deg,#7c3aed,#0ea5e9)"}
+];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ══════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════ */
+function showSection(name) {
+  const map = { landing:'sec-landing', game:'sec-game', print:'sec-print', upsell:'sec-upsell' };
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(map[name]).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach((t, i) => {
+    t.classList.toggle('active', ['landing','game','print','upsell'][i] === name);
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ══════════════════════════════════════
+   EMAIL FORM
+══════════════════════════════════════ */
+function handleEmailSubmit() {
+  const input = document.getElementById('emailInput');
+  const email = input.value.trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    input.style.borderColor = '#f87171';
+    input.placeholder = 'Please enter a valid email!';
+    setTimeout(() => {
+      input.style.borderColor = '';
+      input.placeholder = 'your@email.com';
+    }, 2000);
+    return;
+  }
+
+  // ✏️ PASTE YOUR TWO VALUES FROM HUBSPOT HERE:
+  const PORTAL_ID = '148344367';
+  const FORM_ID = 'd4d2419c-250d-4d63-ae2b-83055b3c53e0';
+
+  // Submit to HubSpot
+  const data = {
+    submittedAt: Date.now(),
+    fields: [{ name: 'email', value: email }],
+    context: { pageUri: window.location.href, pageName: 'Bingo Freebie' }
+  };
+
+  fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${PORTAL_ID}/${FORM_ID}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  })
+  .then(() => {
+    document.getElementById('emailForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  })
+  .catch(() => {
+    // Still show success even if there is a network hiccup
+    document.getElementById('emailForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  });
+}
+
+/* ══════════════════════════════════════
+   PREVIEW CARD (landing page)
+══════════════════════════════════════ */
+function buildPreview() {
+  const grid = document.getElementById('previewGrid');
+  if (!grid) return;
+  const pool = shuffle(ITEMS).slice(0, 24);
+  pool.splice(12, 0, null);
+  const colBgs = ['#fff0f7','#f0f4ff','#fff0f7','#f0f4ff','#fff0f7'];
+  grid.innerHTML = pool.map((x, i) => {
+    if (!x) return `<div class="pc-cell free-cell"><div class="pc-cell-w">FREE!</div></div>`;
+    const c = i % 5;
+    return `<div class="pc-cell" style="background:${colBgs[c]};"><div class="pc-cell-e">${x.e}</div><div class="pc-cell-w" style="color:#7c3aed;">${x.w}</div></div>`;
+  }).join('');
+}
+
+/* ══════════════════════════════════════
+   DIGITAL GAME CARDS
+══════════════════════════════════════ */
+let cardGrids = [[], []]; // tracks which items are on each card
+let markedCells = [{}, {}];
+let calledSet = new Set();
+let lastCalled = null;
+
+function buildGameCard(cardIdx, theme) {
+  const cols = [[], [], [], [], []];
+  ITEMS.forEach((x, i) => cols[i % 5].push(x));
+  const picks = cols.map(c => shuffle(c).slice(0, 5));
+  const grid = [];
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) grid.push(picks[c][r]);
+  grid[12] = null;
+  cardGrids[cardIdx] = grid;
+  markedCells[cardIdx] = { 12: true };
+
+  const colBgs = ['#fff0f7','#f0f0ff','#f0f9ff','#f0fdf4','#fdf2f8'];
+  const colTc  = ['#7e22ce','#4c1d95','#1e3a8a','#064e3b','#500724'];
+
+  const cells = grid.map((x, i) => {
+    if (!x) return `<div class="bc-cell free-space" data-idx="${i}" data-card="${cardIdx}"><div class="bc-cell-e">⭐</div><div class="bc-cell-w">FREE!</div></div>`;
+    const c = i % 5;
+    return `<div class="bc-cell" data-idx="${i}" data-card="${cardIdx}" data-word="${x.w}" onclick="markCell(${cardIdx},${i})" style="background:${colBgs[c]};"><div class="bc-cell-e">${x.e}</div><div class="bc-cell-w" style="color:${colTc[c]};">${x.w}</div></div>`;
+  }).join('');
+
+  return `<div class="bingo-card">
+    <div class="bc-header" style="background:${theme.hdr};">
+      <div class="bc-letters">${['B','I','N','G','O'].map(l=>`<div class="bc-ltr">${l}</div>`).join('')}</div>
+      <div class="bc-subtitle">✨ Party Bingo — Card ${cardIdx + 1} ✨</div>
+    </div>
+    <div class="bc-grid" id="bcGrid${cardIdx}">${cells}</div>
+    <div class="bc-footer" style="background:${theme.ftr};color:rgba(255,255,255,0.8);">Match 5 in a row · ⭐ FREE space counts!</div>
+  </div>`;
+}
+
+function markCell(cardIdx, cellIdx) {
+  if (markedCells[cardIdx][cellIdx]) return;
+  markedCells[cardIdx][cellIdx] = true;
+  const el = document.querySelector(`[data-card="${cardIdx}"][data-idx="${cellIdx}"]`);
+  if (el) el.classList.add('marked');
+  checkWin(cardIdx);
+}
+
+function autoMarkCalled() {
+  if (!lastCalled) return;
+  [0, 1].forEach(ci => {
+    cardGrids[ci].forEach((item, idx) => {
+      if (item && item.w === lastCalled.w) {
+        markCell(ci, idx);
+      }
+    });
+  });
+}
+
+/* Win check */
+const WIN_LINES = [
+  [0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14],[15,16,17,18,19],[20,21,22,23,24], // rows
+  [0,5,10,15,20],[1,6,11,16,21],[2,7,12,17,22],[3,8,13,18,23],[4,9,14,19,24], // cols
+  [0,6,12,18,24],[4,8,12,16,20] // diags
+];
+
+function checkWin(cardIdx) {
+  const m = markedCells[cardIdx];
+  for (const line of WIN_LINES) {
+    if (line.every(i => m[i])) {
+      setTimeout(() => {
+        document.getElementById('winSubText').textContent = `Card ${cardIdx + 1} wins! Incredible! 🎊`;
+        document.getElementById('winOverlay').classList.add('show');
+      }, 200);
+      return;
+    }
+  }
+}
+
+function buildCaller() {
+  const grid = document.getElementById('callerGrid');
+  if (!grid) return;
+  grid.innerHTML = ITEMS.map((x, i) => `<div class="ci" id="ci_${i}" onclick="toggleCallerItem(${i})"><span class="ci-e">${x.e}</span><div class="ci-w">${x.w}</div></div>`).join('');
+}
+
+function toggleCallerItem(i) {
+  calledSet.has(i) ? calledSet.delete(i) : calledSet.add(i);
+  document.getElementById('ci_' + i)?.classList.toggle('called', calledSet.has(i));
+  updateProgress();
+}
+
+function callRandom() {
+  const uncalled = ITEMS.map((_,i)=>i).filter(i => !calledSet.has(i));
+  if (!uncalled.length) { alert('All 24 items called! Reset to play again.'); return; }
+  const pick = uncalled[Math.floor(Math.random() * uncalled.length)];
+  calledSet.add(pick);
+  lastCalled = ITEMS[pick];
+  document.getElementById('ci_' + pick)?.classList.add('called');
+  // Update called display
+  const display = document.getElementById('calledDisplay');
+  display.innerHTML = `<span class="current-call">${ITEMS[pick].e}</span><span class="call-word">${ITEMS[pick].w}</span><span class="call-hint">${calledSet.size} / 24 called</span>`;
+  updateProgress();
+  autoMarkCalled();
+}
+
+function resetGame() {
+  if (!confirm('Reset game? All called items and marks will be cleared.')) return;
+  calledSet.clear(); lastCalled = null;
+  markedCells = [{12:true},{12:true}];
+  ITEMS.forEach((_, i) => document.getElementById('ci_' + i)?.classList.remove('called'));
+  document.querySelectorAll('.bc-cell.marked').forEach(el => el.classList.remove('marked'));
+  document.getElementById('calledDisplay').innerHTML = `<span class="call-hint">Press 🎲 to randomly call an item →</span>`;
+  updateProgress();
+}
+
+function updateProgress() {
+  const n = calledSet.size;
+  const fill = document.getElementById('progFill');
+  const lbl = document.getElementById('progLabel');
+  if (fill) fill.style.width = Math.round(n / 24 * 100) + '%';
+  if (lbl) lbl.textContent = n + ' / 24 called';
+}
+
+/* ══════════════════════════════════════
+   PRINTABLE CARDS
+══════════════════════════════════════ */
+function buildPrintCard(cardIdx, theme) {
+  const cols = [[], [], [], [], []];
+  ITEMS.forEach((x, i) => cols[i % 5].push(x));
+  const picks = cols.map(c => shuffle(c).slice(0, 5));
+  const grid = [];
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) grid.push(picks[c][r]);
+  grid[12] = null;
+  const colBgs = ['#fff0f7','#f3f0ff','#eff6ff','#f0fdf4','#fdf2f8'];
+  const colTc  = ['#7e22ce','#4c1d95','#1e3a8a','#064e3b','#500724'];
+  const cells = grid.map((x, i) => {
+    if (!x) return `<div class="prc-cell pfree"><div class="prc-cell-e">⭐</div><div class="prc-cell-w">FREE!</div></div>`;
+    const c = i % 5;
+    return `<div class="prc-cell" style="background:${colBgs[c]};"><div class="prc-cell-e">${x.e}</div><div class="prc-cell-w" style="color:${colTc[c]};">${x.w}</div></div>`;
+  }).join('');
+  return `<div class="print-card">
+    <div class="prc-hdr" style="background:${theme.hdr};">
+      <div class="prc-letters">${['B','I','N','G','O'].map(l=>`<div class="prc-ltr">${l}</div>`).join('')}</div>
+      <div class="prc-subtitle">✨ Party Bingo — Card ${cardIdx + 1} ✨</div>
+    </div>
+    <div class="prc-grid" style="background:${theme.hdr};">${cells}</div>
+    <div class="prc-ftr" style="background:${theme.ftr};color:rgba(255,255,255,0.8);">Match 5 in a row · ⭐ FREE space counts!</div>
+  </div>`;
+}
+
+function buildPrintCaller() {
+  const grid = document.getElementById('printCallerGrid');
+  if (!grid) return;
+  grid.innerHTML = ITEMS.map(x => `<div class="print-ci"><span class="print-ci-e">${x.e}</span><div class="print-ci-w">${x.w}</div><div class="print-checkbox"></div></div>`).join('');
+}
+
+function regeneratePrintCards() {
+  const row = document.getElementById('printCardsRow');
+  if (row) row.innerHTML = buildPrintCard(0, THEMES[0]) + buildPrintCard(1, THEMES[1]);
+}
+
+function triggerPrint() {
+  // Switch to print section before printing
+  showSection('print');
+  setTimeout(() => window.print(), 300);
+}
+
+/* ══════════════════════════════════════
+   INIT
+══════════════════════════════════════ */
+function init() {
+  buildPreview();
+
+  // Build digital game
+  const area = document.getElementById('cardsArea');
+  if (area) area.innerHTML = buildGameCard(0, THEMES[0]) + buildGameCard(1, THEMES[1]);
+  buildCaller();
+
+  // Build print cards
+  regeneratePrintCards();
+  buildPrintCaller();
+}
+
+init();
+</script>
+</body>
+</html>
